@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 01</title>
+</head>
+
+<body>
+    <div class="users" id="user_one"></div>
+    <div class="users" id="user_two"></div>
+    <script>
+        /*
+        Задание:
+        Выполните рефакторинг кода. Сделайте так, чтобы объекты создавались не через литералы, а через функцию конструктор.
+        */
+       function User(firstName, lastName){
+        this.firstName=firstName;
+        this.lastName=lastName;
+
+        this.ShowUser=function (element){
+            element.insertAdjacentHTML("beforeend", `First Name: ${this.firstName}<br />`)
+            element.insertAdjacentHTML("beforeend", `Second Name: ${this.lastName}<br />`)
+        };
+       }
+
+       let user1=new User("Ivan","Ivanov");
+       let user2=new User("Olga","Petrova");
+
+       let user_one=document.querySelector("#user_one");
+       let user_two=document.querySelector("#user_two");
+
+       user1.ShowUser(user_one);
+       user2.ShowUser(user_two);
+    </script>
+</body>
+
+</html>

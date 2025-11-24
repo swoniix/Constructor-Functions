@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 02</title>
+</head>
+
+<body>
+    <div class="users" id="user_on"></div>
+    <div class="users" id="user_tw"></div>
+    <script>
+        /*
+        Задание:
+        Выполните рефакторинг кода. Замените фабричный метод createUser на функцию конструктор.
+        */
+       function createUser(login,email) {
+        this.login=login;
+        this.email=email;
+
+        this.showContactInfo = function(element){
+            element.insertAdjacentHTML("beforeend",`Login: ${this.login}<br/ >`)
+            element.insertAdjacentHTML("beforeend",`Email: ${this.email}<br/ >`)
+        };
+       }
+        let user_1 = new createUser("admin", "admin@example.com");
+        let user_2 = new createUser("user", "user@example.com");
+
+        let user_on =document.querySelector("#user_on");
+        let user_tw =document.querySelector("#user_tw");
+
+        user_1.showContactInfo(user_on);
+        user_2.showContactInfo(user_tw);
+        
+    </script>
+</body>
+
+</html>
